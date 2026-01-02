@@ -14,16 +14,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Konstansok definiálása
 define( 'AIA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIA_URL', plugin_dir_url( __FILE__ ) );
-define( 'AIA_GEMINI_API_KEY', 'IDE_ILLESD_A_GEMINI_KULCSODAT' ); // Később ezt admin felületre rakjuk
+define('AIA_TIMEOUT', 120);
+
 
 // Fájlok betöltése
 require_once AIA_PATH . 'includes/class-aia-core.php';
 require_once AIA_PATH . 'includes/class-aia-api.php';
 require_once AIA_PATH . 'includes/class-aia-i18n.php';
+require_once AIA_PATH . 'includes/class-aia-admin.php';
 
 // Indítás
 function run_ai_astrologer() {
     $plugin = new AIA_Core();
     $plugin->run();
+   
+    if ( is_admin() ) {
+        $admin = new AIA_Admin();
+        $admin->run();
+    }
 }
 run_ai_astrologer();
